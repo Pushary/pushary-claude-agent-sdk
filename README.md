@@ -20,7 +20,7 @@ Pushary hosts the phone delivery, the decision record and the [audit log](https:
 
 ```bash
 npm i @pushary/claude-agent-sdk @anthropic-ai/claude-agent-sdk
-export PUSHARY_API_KEY=pk_xxx.sk_xxx
+export PUSHARY_API_KEY=pk_xxx.xxx
 ```
 
 ## Gate every tool call on a person
@@ -95,9 +95,9 @@ users' calls, so by default every gated call goes to a person.
 
 Set `policy: true` to ask your site's rules first. A rule can then allow a call
 without paging anyone, or deny it outright. Only turn it on for a site whose rules
-you wrote for this agent. Rules need a server key from Settings > API keys. With the
-key from onboarding, `policy: true` has no effect and every gated call still goes to a
-person.
+you wrote for this agent. The key from Partner onboarding can use
+rules, and so can a bound key. With an agent-scope key, `policy: true` has no effect
+and every gated call still goes to a person.
 
 ## Options
 
