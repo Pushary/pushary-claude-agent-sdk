@@ -128,6 +128,13 @@ describe('pusharyCanUseTool', () => {
     expect(result.behavior).toBe('deny')
   })
 
+  it('interrupts the run when the agent was stopped, for an approval as for a question', async () => {
+    const calls = installFetch([stopped])
+    const result = await pusharyCanUseTool({ ...CONFIG, timeoutMs: 5_000 })('Bash', INPUT, options('toolu_1'))
+    expect(result).toEqual({ behavior: 'deny', message: AGENT_STOPPED, interrupt: true })
+    expect(decisionCalls(calls)).toHaveLength(1)
+  })
+
   it('asks the person it was bound to and records the tool use id', async () => {
     const calls = installFetch([answered('yes')])
     await pusharyCanUseTool(CONFIG)('Bash', INPUT, options('toolu_1'))

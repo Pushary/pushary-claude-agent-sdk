@@ -63,8 +63,6 @@ const kernel = createAdapterKernel('pusharyCanUseTool()')
 const defaultQuestion = (toolUse: GatedToolUse): string =>
   renderApprovalQuestion(toolUse.toolName, toolUse.input)
 
-const SITE_STOPPED_STATUS = 'stopped'
-
 const CANCELLED: PusharyPermissionResult = { behavior: 'deny', message: CANCELLED_BEFORE_ANSWER }
 
 const UNREACHABLE: PusharyPermissionResult = { behavior: 'deny', message: PERSON_UNREACHABLE }
@@ -77,8 +75,6 @@ const denyUnreachable = (error: unknown): PusharyPermissionResult => {
 }
 
 const toolUseIdOf = (options: CanUseToolOptions): string => options.toolUseID ?? randomUUID()
-
-const isSiteStopped = (result: { readonly status: string }): boolean => result.status === SITE_STOPPED_STATUS
 
 const WITHDRAW_TIMEOUT_MS = 5_000
 
@@ -100,8 +96,10 @@ const withdrawUnanswered = async (config: PusharyCanUseToolConfig, result: AskRe
 
 const permissionFor =
   (input: Record<string, unknown>) =>
-  (decision: ApprovalDecision): PusharyPermissionResult =>
-    decision.approved ? { behavior: 'allow', updatedInput: input } : { behavior: 'deny', message: decision.reason }
+  (decision: ApprovalDecision): PusharyPermissionResult => {
+    if (decision.approved) return { behavior: 'allow', updatedInput: input }
+    return decision.stopped ? STOPPED : { behavior: 'deny', message: decision.reason }
+  }
 
 const denyOnCancel = (
   permission: Promise<PusharyPermissionResult>,
@@ -140,7 +138,7 @@ const askOnPhone =
     })
     if (result.answered && result.value) return { answered: true, value: result.value }
     await withdrawUnanswered(config, result)
-    return { answered: false, stopped: isSiteStopped(result) }
+    return { answered: false, stopped: result.status === 'stopped' }
   }
 
 const isClarifyingQuestionCall = (toolName: string, options: CanUseToolOptions): boolean =>

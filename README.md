@@ -41,7 +41,7 @@ When the agent wants to run a tool that needs permission, the SDK calls
 `canUseTool`. Pushary sends the question to that user's phone and waits. Approve
 runs the tool with its input unchanged. Deny, or nobody answering, returns a denial
 the model can read, and the tool does not run. Cancelling the run stops the wait and
-denies at once.
+denies at once. If the agent was already stopped in Pushary, the run is interrupted.
 
 Tools you already allow with `allowedTools` never reach `canUseTool`, so the person
 only sees the calls that need them. See the SDK's own

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+An agent stopped in Pushary is told it was stopped. Nothing is approved. The run is interrupted. Needs `@pushary/server` 2.7.0.
+
 ## 0.3.1
 
 README: what you get after you sign in, plans, and links to the integration's pages. No code changes.
