@@ -2,6 +2,23 @@
 
 Phone approvals for Claude Agent SDK agents. Your agent asks, your user taps Approve or Deny.
 
+Let your users approve your Claude Agent SDK agent's tool calls from their phone. They tap Approve or Deny on a push titled with your product name, and the tool runs only after a yes.
+
+Works with the Claude Agent SDK (`@anthropic-ai/claude-agent-sdk`) in TypeScript. Claude's `AskUserQuestion` questions arrive on the phone as choices.
+
+<p align="center">
+  <img src="https://pushary.com/press/readme/builder-approval-light.png" alt="An AI finance agent asks its user on their phone to approve sending $300 to a vendor, with Approve, Deny and Deny with note" width="720" />
+</p>
+
+[Try an approval in your browser, no account needed](https://pushary.com/try?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=pushary-claude-agent-sdk) · [Claude Agent SDK docs](https://pushary.com/docs/agents/build/claude-agent-sdk?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=pushary-claude-agent-sdk)
+
+## Questions this answers
+
+- **How do I send Claude Agent SDK permission requests to my user's phone?** Pass `pusharyCanUseTool` as `canUseTool`, as shown in [Gate every tool call on a person](#gate-every-tool-call-on-a-person). Each tool call that needs permission becomes a push with Approve and Deny.
+- **Do my users need a Pushary account?** No. They install the free Pushary app and open your connect link once. They never sign up or pay.
+- **What happens if the user doesn't answer?** Deny, or no answer in time, returns a denial Claude can read, and the tool does not run.
+- **Can I try it before signing up?** Yes. The [browser demo](https://pushary.com/try?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=pushary-claude-agent-sdk) needs no account. Real phone delivery needs a Pushary Partner plan, from $99 a month.
+
 ## What you need
 
 - A Pushary Partner plan, from $99 a month. [Start the trial](https://pushary.com/sign-up?from=agent&plan=partner&utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-claude-agent-sdk&utm_content=partner-start).
