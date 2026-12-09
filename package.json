@@ -1,6 +1,6 @@
 {
   "name": "@pushary/claude-agent-sdk",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Phone approvals for Claude Agent SDK agents. Your agent asks, your user taps Approve or Deny.",
   "author": "Pushary <business@pushary.com>",
   "homepage": "https://pushary.com/human-in-the-loop-claude-agent-sdk",
@@ -41,7 +41,7 @@
     "prepublishOnly": "npm run build && npm run typecheck"
   },
   "dependencies": {
-    "@pushary/server": "^2.7.0"
+    "@pushary/server": "^2.19.0"
   },
   "peerDependencies": {
     "@anthropic-ai/claude-agent-sdk": ">=0.1.0"

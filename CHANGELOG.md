@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+`fallback` option: also ask a backup person (one end user or a team role or member) if the end user has not answered after `afterSeconds`. Whoever answers first decides. Off unless set; a rule's fallback still applies without it. Requires @pushary/server 2.19.0.
+
 ## 0.4.0
 
 An agent stopped in Pushary is told it was stopped. Nothing is approved. The run is interrupted. Needs `@pushary/server` 2.7.0.

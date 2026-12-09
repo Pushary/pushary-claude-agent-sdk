@@ -128,6 +128,7 @@ and every gated call still goes to a person.
 | `requireReachable` | Deny at once when the person has no connected phone. |
 | `policy` | Ask your site's rules before a person. Defaults to `false`. |
 | `agentName` | Shown on the approval so the person knows which agent is asking. |
+| `fallback` | Also ask a backup person if the end user has not answered: `{ externalId, afterSeconds }` or `{ team: { targetKind: 'role', targetRole: 'admin' }, afterSeconds }`. |
 | `apiKey` | Defaults to `PUSHARY_API_KEY`. |
 
 ## For your own agents
