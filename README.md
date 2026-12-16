@@ -17,6 +17,7 @@ Works with the Claude Agent SDK (`@anthropic-ai/claude-agent-sdk`) in TypeScript
 - **How do I send Claude Agent SDK permission requests to my user's phone?** Pass `pusharyCanUseTool` as `canUseTool`, as shown in [Gate every tool call on a person](#gate-every-tool-call-on-a-person). Each tool call that needs permission becomes a push with Approve and Deny.
 - **Do my users need a Pushary account?** No. They install the free Pushary app and open your connect link once. They never sign up or pay.
 - **What happens if the user doesn't answer?** Deny, or no answer in time, returns a denial Claude can read, and the tool does not run.
+- **Can Pushary call my user if they miss the push?** Yes, with a full-access key, once you turn on calls and they opt in. Pushary phones them, reads the approval and records their spoken yes or no. See [What your customer gets](#what-your-customer-gets).
 - **Can I try it before signing up?** Yes. The [browser demo](https://pushary.com/try?utm_source=github&utm_medium=readme&utm_campaign=readme_aeo_dec3&utm_content=pushary-claude-agent-sdk) needs no account. Real phone delivery needs a Pushary Partner plan, from $99 a month.
 
 ## What you need
@@ -30,6 +31,8 @@ Works with the Claude Agent SDK (`@anthropic-ai/claude-agent-sdk`) in TypeScript
 1. They open your connect link once. It shows your product's name and logo and connects their phone.
 2. When Claude wants a tool that needs permission, a push notification titled with your product name arrives, such as **Acme needs your approval**. Claude's `AskUserQuestion` questions arrive as choices.
 3. They tap Approve or Deny, or pick an answer. Deny, or no answer in time, returns a denial Claude can read, and the tool does not run.
+
+**Miss the push and Pushary calls them.** With a full-access key, turn on calls and confirm your brand name in your Pushary dashboard under **Calls**. A yes-or-no approval your customer leaves unanswered then rings their phone: "Hi Sam, this is Pushary calling for Acme." They answer out loud, and your code gets the answer as if they had tapped it. They opt in first: they turn calls on in the Pushary app and confirm their number on a free test call. A key bound to one customer never places a call. The call rings 2 minutes after the decision opens unless you set another delay. Outside the customer's calling hours (8 to 21 by default) it waits for the next window if the decision is still open then, and past their daily call limit it does not ring. With about 20 seconds of ringing and up to 3 minutes of talk, the decision must stay open, and your code must still take the answer, for at least 6 minutes after it opens. Set `timeoutMs` to that or more: when the wait ends, the question is taken back and no call rings. Partner Launch, Growth and Scale include 30, 300 and 1,000 call minutes a month, metered past that up to a monthly spend cap you set. Calls start once your Partner plan is paid. [How calls work](https://github.com/Pushary/pushary-server#ring-the-end-user-when-nobody-answers)
 
 Pushary hosts the phone delivery, the decision record and the [audit log](https://pushary.com/docs/agents/audit-log?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-claude-agent-sdk&utm_content=readme). Your app keeps its own sign-in, the Claude Agent SDK session and the tools it runs.
 
