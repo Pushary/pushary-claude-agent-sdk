@@ -33,12 +33,14 @@ export interface PusharyCanUseToolConfig extends PusharyGateConfig {
   /** Ask the site's rules before a person. Defaults to false. */
   readonly policy?: boolean
   readonly question?: ToolUseResolver<string>
+  /** Your own id for this run, never reused for another one. A replay of the run then reuses the answers it already got. */
   readonly sessionId?: string
 }
 
 export interface CanUseToolOptions {
   readonly signal: AbortSignal
   readonly toolUseID?: string
+  readonly requestId?: string
   readonly mcpServer?: { readonly name: string; readonly source: string }
 }
 
@@ -75,6 +77,20 @@ const denyUnreachable = (error: unknown): PusharyPermissionResult => {
 }
 
 const toolUseIdOf = (options: CanUseToolOptions): string => options.toolUseID ?? randomUUID()
+
+const sessionByInput = new WeakMap<GatedToolUse['input'], string>()
+
+const sessionOf = (
+  input: GatedToolUse['input'],
+  requestId: string | undefined,
+  sessionId: string | undefined,
+): string => {
+  if (sessionId && String(sessionId).trim()) return sessionId
+  if (requestId) return requestId
+  const session = sessionByInput.get(input) ?? randomUUID()
+  sessionByInput.set(input, session)
+  return session
+}
 
 const WITHDRAW_TIMEOUT_MS = 5_000
 
@@ -116,7 +132,7 @@ const denyOnCancel = (
 }
 
 const askOnPhone =
-  (config: PusharyCanUseToolConfig, toolUse: GatedToolUse, externalId: string): AskClarifyingQuestion =>
+  (config: PusharyCanUseToolConfig, toolUse: GatedToolUse, session: string, externalId: string): AskClarifyingQuestion =>
   async (clarifying, index) => {
     const phone = phoneQuestionOf(clarifying)
     const result = await kernel.askExternalUser(config, {
@@ -127,7 +143,7 @@ const askOnPhone =
       externalId,
       toolName: ASK_USER_QUESTION,
       idempotencyKey: decisionFingerprint({
-        sessionId: config.sessionId ?? '',
+        sessionId: session,
         callId: toolUse.toolUseID,
         externalId,
         index,
@@ -147,12 +163,13 @@ const isClarifyingQuestionCall = (toolName: string, options: CanUseToolOptions):
 const answerClarifyingQuestions = async (
   config: PusharyCanUseToolConfig,
   toolUse: GatedToolUse,
+  session: string,
   externalId: string,
   signal: AbortSignal,
 ): Promise<PusharyPermissionResult> => {
   const questions = clarifyingQuestionsOf(toolUse.input)
   if (!questions) return { behavior: 'deny', message: QUESTION_UNREADABLE }
-  const collected = await collectAnswers(questions, askOnPhone(config, toolUse, externalId), signal)
+  const collected = await collectAnswers(questions, askOnPhone(config, toolUse, session, externalId), signal)
   if (collected.answered) return { behavior: 'allow', updatedInput: { ...toolUse.input, answers: collected.answers } }
   return collected.stopped ? STOPPED : { behavior: 'deny', message: QUESTION_UNANSWERED }
 }
@@ -166,13 +183,14 @@ export const pusharyCanUseTool = (config: PusharyCanUseToolConfig): PusharyCanUs
     const toolUse: GatedToolUse = { toolName, input, toolUseID: toolUseIdOf(options) }
     const configured = typeof config.externalId === 'function' ? config.externalId(toolUse) : config.externalId
     const externalId = kernel.requireExternalId(configured)
+    const session = sessionOf(input, options.requestId, config.sessionId)
     const permission =
       isClarifyingQuestionCall(toolName, options)
-        ? answerClarifyingQuestions(config, toolUse, externalId, options.signal)
+        ? answerClarifyingQuestions(config, toolUse, session, externalId, options.signal)
         : gate({
             toolName,
             callId: toolUse.toolUseID,
-            sessionId: config.sessionId ?? '',
+            sessionId: session,
             question: buildQuestion(toolUse),
             externalId,
             input,

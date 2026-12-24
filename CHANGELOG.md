@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.2
+
+Security: an earlier yes can no longer approve a new tool call that arrives with the same id. Some models number their tool calls per conversation, for example `Bash:0`, so a second conversation can bring back the same id for the same action. Pushary then returned the stored answer: nobody was asked, and after a yes the tool ran. If your agent uses such a model, upgrade now.
+
+- Affected: `pusharyCanUseTool` without a `sessionId`, in every version up to 0.5.1, when the SDK runs on a model that repeats ids, for example through `ANTHROPIC_BASE_URL`. The person, the tool and the input had to match. Answers to `AskUserQuestion` came back the same way. A stored answer lasts as long as the decision is kept on Partner Launch, Growth and Scale, and 24 hours on other plans.
+- Not affected: agents that only use Claude. Claude gives every call a unique id.
+- Every call now gets its own question unless you pass a `sessionId`. With SDK 0.3.199 or later, when Claude Code sends one permission request again, the person is still asked once.
+- If your app replays a run and the same call comes back, the person is now asked again. Pass `sessionId` to reuse the answers that run already got. Use an id that belongs to that one run, not to the chat or the customer.
+
 ## 0.5.1
 
 README: if your customer misses the push, Pushary can call them and take a spoken yes or no, with the call minutes each Partner tier includes. The package description says so too. No code changes.

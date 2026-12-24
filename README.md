@@ -125,7 +125,7 @@ and every gated call still goes to a person.
 |---|---|
 | `externalId` | The person who answers. Required. |
 | `question` | Builds the approval text the person sees. Defaults to the tool name and its input. Not used for `AskUserQuestion`. |
-| `sessionId` | Groups one session's calls, so a replayed turn does not ask twice. |
+| `sessionId` | Your own id for one run. Pass it to reuse the answers that run already got when you replay it. Without it, every call asks, even when the model repeats a tool call id. Do not use a chat or user id. |
 | `timeoutMs` | How long to wait for an answer before denying. Applies to each clarifying question in turn. |
 | `expiresInSeconds` | How long the question stays answerable. |
 | `requireReachable` | Deny at once when the person has no connected phone. |
