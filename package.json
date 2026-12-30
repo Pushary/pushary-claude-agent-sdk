@@ -1,6 +1,6 @@
 {
   "name": "@pushary/claude-agent-sdk",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Phone approvals for Claude Agent SDK agents. Your agent asks, your user taps Approve or Deny. Miss the push and Pushary can call them.",
   "author": "Pushary <business@pushary.com>",
   "homepage": "https://pushary.com/human-in-the-loop-claude-agent-sdk",
@@ -18,9 +18,14 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [

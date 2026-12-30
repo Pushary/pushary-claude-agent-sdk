@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3
+
+TypeScript projects that compile to CommonJS now get this package's CommonJS types. Before, `tsc` with `moduleResolution` `node16` or `nodenext` stopped with error TS1479. Use it with `@pushary/server` 2.30.2 or later. No code changes.
+
 ## 0.5.2
 
 Security: an earlier yes can no longer approve a new tool call that arrives with the same id. Some models number their tool calls per conversation, for example `Bash:0`, so a second conversation can bring back the same id for the same action. Pushary then returned the stored answer: nobody was asked, and after a yes the tool ran. If your agent uses such a model, upgrade now.
